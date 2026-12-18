@@ -36,14 +36,14 @@ const allowedOrigins = (process.env.CLIENT_ORIGIN || 'http://localhost:5173')
   .filter(Boolean);
 
 app.use(
-  cors({
-    origin(origin, callback) {
-      if (!origin || allowedOrigins.includes(origin)) {
-        return callback(null, true);
-      }
-      return callback(new Error('Origin not allowed by CORS'));
-    },
-    credentials: true,
+  '/api',
+  cors((req, callback) => {
+    const origin = req.header('Origin');
+    const sameOrigin = `${req.protocol}://${req.get('host')}`;
+    if (!origin || origin === sameOrigin || allowedOrigins.includes(origin)) {
+      return callback(null, { origin: true, credentials: true });
+    }
+    return callback(new Error('Origin not allowed by CORS'));
   })
 );
 
