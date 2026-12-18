@@ -1,0 +1,7 @@
+node_modules
+dist
+.env
+.env.bak
+church-deploy.zip
+public/uploads/*
+!public/uploads/.gitkeep
